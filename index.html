@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nobu Restaurants</title>
+    <style>
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes kenBurns {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Animation */
+        .hero h1 {
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .hero .btn {
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .hero img {
+            animation: kenBurns 20s ease infinite alternate;
+        }
+
+        /* Staggered delays for cards */
+        .vision-card:nth-child(1), .secret-item:nth-child(1), .media-item:nth-child(1), .coming-item:nth-child(1) { transition-delay: 0s; }
+        .vision-card:nth-child(2), .secret-item:nth-child(2), .media-item:nth-child(2), .coming-item:nth-child(2) { transition-delay: 0.1s; }
+        .vision-card:nth-child(3), .secret-item:nth-child(3), .media-item:nth-child(3) { transition-delay: 0.2s; }
+        .vision-card:nth-child(4), .media-item:nth-child(4) { transition-delay: 0.3s; }
+        .vision-card:nth-child(5), .media-item:nth-child(5) { transition-delay: 0.4s; }
+        .media-item:nth-child(6) { transition-delay: 0.5s; }
+        .media-item:nth-child(7) { transition-delay: 0.6s; }
+        .media-item:nth-child(8) { transition-delay: 0.7s; }
+        .media-item:nth-child(9) { transition-delay: 0.8s; }
+        .media-item:nth-child(10) { transition-delay: 0.9s; }
+
+        /* Card hover effects */
+        .vision-card, .secret-item, .media-item, .coming-item {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .vision-card:hover, .secret-item:hover, .media-item:hover, .coming-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Image zoom on hover */
+        .vision-card img, .secret-item img, .media-item img, .coming-item img, .opened-image img, .happening-image img, .open-image img, .world-image img, .hotels-image img, .featured-image img, .gift-image img {
+            transition: transform 0.6s ease;
+        }
+
+        .vision-card:hover img, .secret-item:hover img, .media-item:hover img, .coming-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Button animations */
+        .btn-primary, .btn-outline, .btn-link, .hero .btn {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover, .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-3px);
+            background: #fff;
+            color: #000 !important;
+        }
+
+        /* Nav link underline animation */
+        .header a {
+            position: relative;
+        }
+
+        .header a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #c9a961;
+            transition: width 0.3s ease;
+        }
+
+        .header a:hover::after {
+            width: 100%;
+        }
+
+        /* Location group animations */
+        .location-group {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .location-group:nth-child(1) { transition-delay: 0s; }
+        .location-group:nth-child(2) { transition-delay: 0.1s; }
+        .location-group:nth-child(3) { transition-delay: 0.2s; }
+        .location-group:nth-child(4) { transition-delay: 0.3s; }
+        .location-group:nth-child(5) { transition-delay: 0.4s; }
+
+        /* Section animations */
+        section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Winner box animation */
+        .winner-box {
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        /* Gift image animation */
+        .gift-image img {
+            animation: kenBurns 15s ease infinite alternate;
+        }
+
+        /* Opened item animation */
+        .opened-item {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* Celebrate overlay animation */
+        .celebrate-content {
+            animation: fadeInUp 1s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(13, 13, 13, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-blur: 15px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', Georgia, serif !important;
+            font-size: 30px !important;
+            letter-spacing: 10px;
+            font-weight: 400;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: all 0.4s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 40px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        .header a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-left: 30px;
+        }
+
+        .header a:hover {
+            color: #c9a961;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero a.btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: #c9a961;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        /* Just Opened */
+        .just-opened {
+            background: #000;
+        }
+
+        .opened-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .opened-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+        }
+
+        .opened-content {
+            padding: 60px 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .opened-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .opened-content p {
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 25px;
+        }
+
+        .btn-link {
+            color: #c9a961;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #c9a961;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            background: #0d0d0d;
+        }
+
+        .coming-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 40px auto 0;
+        }
+
+        .coming-item {
+            position: relative;
+            height: 350px;
+        }
+
+        .coming-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .coming-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .coming-overlay h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        /* Chef's Vision */
+        .chefs-vision {
+            background: #000;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .vision-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+        }
+
+        .vision-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .vision-content {
+            padding: 25px;
+        }
+
+        .vision-content h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .vision-content p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Grand Cordon */
+        .grand-cordon {
+            background: #0d0d0d;
+            padding: 100px 40px;
+        }
+
+        .winner-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            padding: 40px 50px;
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto 0;
+        }
+
+        .winner-box h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin: 10px 0;
+        }
+
+        /* Featured Dish */
+        .featured-dish {
+            background: #000;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 70vh;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+        }
+
+        .dish-subtitle {
+            color: #c9a961;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .featured-content p {
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 35px;
+            max-width: 480px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #fff;
+            color: #000;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid #fff;
+            text-decoration: none;
+        }
+
+        /* Gift Cards */
+        .gift-cards {
+            background: #0d0d0d;
+            padding: 100px 40px;
+        }
+
+        .gift-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+        }
+
+        .gift-content {
+            text-align: center;
+        }
+
+        .gift-content p {
+            margin: 15px 0 25px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .gift-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        /* Celebrate */
+        .celebrate {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .celebrate img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .celebrate .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .celebrate-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .celebrate-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        /* Secrets Kitchen */
+        .secrets-kitchen {
+            background: #000;
+            padding: 100px 40px;
+        }
+
+        .secrets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .secret-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+        }
+
+        .secret-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .secret-content {
+            padding: 35px;
+        }
+
+        .secret-content h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .secret-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Happening */
+        .happening {
+            background: #0d0d0d;
+            padding: 100px 40px;
+        }
+
+        .happening-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 65vh;
+        }
+
+        .happening-content {
+            padding: 60px 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .happening-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .happening-content p {
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 15px;
+        }
+
+        .hours {
+            color: #c9a961 !important;
+            margin-bottom: 30px !important;
+        }
+
+        .happening-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Now Open */
+        .now-open {
+            background: #000;
+            padding: 100px 40px;
+        }
+
+        .open-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 60vh;
+        }
+
+        .open-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .open-content {
+            padding: 60px 80px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .open-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin: 15px 0 20px;
+        }
+
+        .open-content p {
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 35px;
+        }
+
+        /* World Nobu */
+        .world-nobu {
+            background: #0d0d0d;
+            padding: 100px 40px;
+        }
+
+        .world-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .world-content {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .world-content p {
+            margin: 15px 0 30px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 15px 35px;
+            background: transparent;
+            color: #fff;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid #fff;
+            text-decoration: none;
+        }
+
+        .world-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: brightness(0.75);
+        }
+
+        /* Nobu Hotels */
+        .nobu-hotels {
+            background: #000;
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+
+        .hotels-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hotels-content {
+            padding: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hotels-content h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin-bottom: 35px;
+        }
+
+        /* Media */
+        .media {
+            background: #0d0d0d;
+            padding: 100px 40px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .media-item {
+            background: #1a1a1a;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .media-content {
+            padding: 25px;
+        }
+
+        .media-content h3 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .media-link {
+            font-size: 0.7rem;
+            color: #c9a961;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Locations */
+        .locations {
+            background: #000;
+            padding: 100px 40px;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 50px auto 0;
+        }
+
+        .location-group h3 {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: #c9a961;
+        }
+
+        .location-group ul li {
+            margin-bottom: 10px;
+        }
+
+        .location-group a {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .hotel-badge {
+            color: #c9a961;
+            font-size: 0.65rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0d0d;
+            padding: 60px 40px 40px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 1px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 0;
+        }
+
+        .footer-social svg {
+            width: 16px;
+            height: 16px;
+            fill: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-bottom p {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 1px;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: #fff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 100;
+        }
+
+        .back-to-top:hover {
+            background: #c9a961;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 992px) {
+            .opened-item,
+            .featured-grid,
+            .gift-grid,
+            .happening-grid,
+            .open-grid,
+            .world-grid,
+            .hotels-grid,
+            .coming-grid,
+            .secrets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .vision-grid,
+            .media-grid,
+            .locations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header a {
+                display: none;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo-text">NO BU</a>
+        <nav class="nav">
+            <a href="#locations">Locations</a>
+            <a href="#reserve">Reserve & Contact</a>
+            <a href="#hotels">Nobu Hotels</a>
+            <a href="#giftcards">Gift Cards</a>
+            <a href="#memoir">Nobu Memoir</a>
+            <a href="#press">Press</a>
+            <a href="#careers">Careers</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=1920&q=80" alt="Nobu">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Discover The World Of Nobu</h1>
+            <a href="#" class="btn">Enter</a>
+        </div>
+    </section>
+
+    <!-- Just Opened -->
+    <section class="just-opened">
+        <div class="opened-item">
+            <div class="opened-image">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80" alt="Nobu One Zaabeel">
+            </div>
+            <div class="opened-content">
+                <span class="label">Just opened!</span>
+                <h2>NOBU ONE ZA'ABEEL</h2>
+                <p>Come and experience the ultimate in luxury dining at our newest location!</p>
+                <a href="#" class="btn-link">Explore</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section class="coming-soon">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="coming-grid">
+            <div class="coming-item">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Nobu New Cairo">
+                <div class="coming-overlay">
+                    <h3>2026: Nobu New Cairo</h3>
+                </div>
+            </div>
+            <div class="coming-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Nobu Madrid">
+                <div class="coming-overlay">
+                    <h3>2026: NOBU MADRID</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef's Vision -->
+    <section class="chefs-vision">
+        <h2 class="section-title">FEATURED: THE CHEF'S VISION</h2>
+        <p class="section-desc">Nobu Matsuhisa is a globally-renowned chef, most well-known for his unique take on traditional Japanese cuisine with Peruvian ingredients, a style often referred to as "Nobu style."</p>
+        
+        <div class="vision-grid">
+            <div class="vision-card">
+                <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Perspectives">
+                <div class="vision-content">
+                    <h3>Perspectives</h3>
+                    <p>Innovation through Peruvian influence</p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Global Expansion">
+                <div class="vision-content">
+                    <h3>Global Expansion</h3>
+                    <p>Bringing unique cuisine worldwide</p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=600&q=80" alt="Authentic Experience">
+                <div class="vision-content">
+                    <h3>Authentic Experience</h3>
+                    <p>Ambience, service, and design</p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Quality">
+                <div class="vision-content">
+                    <h3>Quality and Consistency</h3>
+                    <p>Highest standards across all restaurants</p>
+                </div>
+            </div>
+            <div class="vision-card">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Evolution">
+                <div class="vision-content">
+                    <h3>Continuous Evolution</h3>
+                    <p>Constant creation and innovation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grand Cordon -->
+    <section class="grand-cordon">
+        <h2 class="section-title">THE GRAND CORDON: NOBU-INSPIRED COCKTAIL COMPETITION</h2>
+        <p class="section-desc">The Grand Cordon is a quarterly competition among U.S. NOBU bar teams. The winning cocktail is featured on all U.S. menus.</p>
+        
+        <div class="winner-box">
+            <span class="label">This season's nationwide winner</span>
+            <h3>Dat Ngyen from Nobu Dallas</h3>
+            <p>with his cocktail, Tiki Toki</p>
+        </div>
+    </section>
+
+    <!-- Featured Dish -->
+    <section class="featured-dish">
+        <div class="featured-grid">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80" alt="Beef Toban Yaki">
+            </div>
+            <div class="featured-content">
+                <span class="label">FEATURED DISH</span>
+                <h2>Culinary Perfection</h2>
+                <p class="dish-subtitle">Hidden Gem for meat lovers</p>
+                <p>Nobu-style Beef Toban Yaki is a meticulously crafted dish that captures the essence of Chef Nobu San's cuisine.</p>
+                <a href="#reserve" class="btn-primary">Reserve</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Cards -->
+    <section class="gift-cards" id="giftcards">
+        <div class="gift-grid">
+            <div class="gift-content">
+                <span class="label">GIVE THE GIFT OF NOBU</span>
+                <p>Our NOBU Giftcards are perfect for any occasion.</p>
+                <a href="#" class="btn-link">Explore</a>
+            </div>
+            <div class="gift-image">
+                <img src="https://images.unsplash.com/photo-1548611635-b6e7827d7d4a?w=800&q=80" alt="Gift Card">
+            </div>
+        </div>
+    </section>
+
+    <!-- Celebrate -->
+    <section class="celebrate" id="reserve">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80" alt="Celebrate">
+        <div class="overlay"></div>
+        <div class="celebrate-content">
+            <h2>CELEBRATE WITH: An unforgettable dining experience</h2>
+            <a href="#" class="btn-primary">Reserve</a>
+        </div>
+    </section>
+
+    <!-- Secrets Kitchen -->
+    <section class="secrets-kitchen">
+        <h2 class="section-title">SECRETS FROM THE KITCHEN</h2>
+        <p class="section-desc">Professional kitchens are not just the heart but the entire nervous system of a restaurant.</p>
+        
+        <div class="secrets-grid">
+            <article class="secret-item">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Timing">
+                <div class="secret-content">
+                    <h3>1. The Symphony of Timing</h3>
+                    <p>Managing multiple dishes simultaneously</p>
+                </div>
+            </article>
+            <article class="secret-item">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Techniques">
+                <div class="secret-content">
+                    <h3>2. The Mastery of Techniques</h3>
+                    <p>Professional kitchen secrets</p>
+                </div>
+            </article>
+            <article class="secret-item">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Flavor">
+                <div class="secret-content">
+                    <h3>3. The Art of Flavor Layering</h3>
+                    <p>Building depth and complexity</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Happening -->
+    <section class="happening">
+        <div class="happening-grid">
+            <div class="happening-content">
+                <span class="label">HAPPENING</span>
+                <h2>OPEN FOR LUNCH</h2>
+                <p>Nobu Downtown is open for lunch service!</p>
+                <p class="hours">Monday - Friday<br>11:45am - 2:15pm</p>
+                <a href="#" class="btn-primary">RESERVE</a>
+            </div>
+            <div class="happening-image">
+                <img src="https://images.unsplash.com/photo-1579027989536-b7b1f875659b?w=1200&q=80" alt="Nobu Lunch">
+            </div>
+        </div>
+    </section>
+
+    <!-- Now Open -->
+    <section class="now-open">
+        <div class="open-grid">
+            <div class="open-image">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1200&q=80" alt="Nobu Las Vegas">
+            </div>
+            <div class="open-content">
+                <span class="label">Now open</span>
+                <h2>Tanoshi: Nobu Las Vegas</h2>
+                <p>Located inside the virgin hotel and casino</p>
+                <a href="#" class="btn-primary">BOOK YOUR RESERVATION</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- World of Nobu -->
+    <section class="world-nobu">
+        <div class="world-grid">
+            <div class="world-content">
+                <span class="label">Featured book</span>
+                <h2>World of Nobu</h2>
+                <p>A celebration of Nobu's journey to becoming a global sensation.</p>
+                <a href="#" class="btn-outline">Enter</a>
+            </div>
+            <div class="world-image">
+                <img src="https://images.unsplash.com/photo-1461360370896-922624d12a74?w=800&q=80" alt="World of Nobu Book">
+            </div>
+        </div>
+    </section>
+
+    <!-- Nobu Hotels -->
+    <section class="nobu-hotels" id="hotels">
+        <div class="hotels-grid">
+            <div class="hotels-image">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="Nobu Hotels">
+            </div>
+            <div class="hotels-content">
+                <h2>NOBU HOTELS</h2>
+                <a href="#" class="btn-outline">Enter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media -->
+    <section class="media">
+        <h2 class="section-title">In The Media</h2>
+        
+        <div class="media-grid">
+            <article class="media-item">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Media">
+                <div class="media-content">
+                    <h3>Featured on The Times: How Nobu became the ultimate celebrity hotspot</h3>
+                    <a href="#" class="media-link">Read Article</a>
+                </div>
+            </article>
+            <article class="media-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Media">
+                <div class="media-content">
+                    <h3>Featured on Forbes: Chef Nobu Matsuhisa Will Cook At The Golden Globes</h3>
+                    <a href="#" class="media-link">Read Article</a>
+                </div>
+            </article>
+            <article class="media-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Media">
+                <div class="media-content">
+                    <h3>Featured on Eater: Chef Nobu Matsuhisa Is Tired of the Omakase Obsession</h3>
+                    <a href="#" class="media-link">Read article</a>
+                </div>
+            </article>
+            <article class="media-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="Media">
+                <div class="media-content">
+                    <h3>Featured on Variety: Nobu's First Tequila Collaboration</h3>
+                    <a href="#" class="media-link">Read Article</a>
+                </div>
+            </article>
+            <article class="media-item">
+                <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Media">
+                <div class="media-content">
+                    <h3>Featured on NBC: SIT DOWN WITH CHEF NOBU MATSUHISA</h3>
+                    <a href="#" class="media-link">WATCH VIDEO</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Locations -->
+    <section class="locations">
+        <h2 class="section-title">NOBU RESTAURANT LOCATIONS</h2>
+        
+        <div class="locations-grid">
+            <div class="location-group">
+                <h3>USA & CANADA</h3>
+                <ul>
+                    <li><a href="#">Atlanta <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Chicago <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Dallas</a></li>
+                    <li><a href="#">Houston</a></li>
+                    <li><a href="#">Las Vegas</a></li>
+                    <li><a href="#">Los Angeles</a></li>
+                    <li><a href="#">Miami <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">New York Downtown</a></li>
+                    <li><a href="#">New York Fifty Seven</a></li>
+                    <li><a href="#">Toronto <span class="hotel-badge">H</span></a></li>
+                </ul>
+            </div>
+            <div class="location-group">
+                <h3>EUROPE</h3>
+                <ul>
+                    <li><a href="#">Barcelona <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">London Old Park Lane</a></li>
+                    <li><a href="#">London Portman Square <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Marbella <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Milan</a></li>
+                    <li><a href="#">Roma <span class="hotel-badge">H</span></a></li>
+                </ul>
+            </div>
+            <div class="location-group">
+                <h3>MEXICO & CARIBBEAN</h3>
+                <ul>
+                    <li><a href="#">Bahamas</a></li>
+                    <li><a href="#">Los Cabos <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Mexico City</a></li>
+                </ul>
+            </div>
+            <div class="location-group">
+                <h3>MIDDLE EAST & AFRICA</h3>
+                <ul>
+                    <li><a href="#">Dubai</a></li>
+                    <li><a href="#">Marrakech <span class="hotel-badge">H</span></a></li>
+                    <li><a href="#">Doha</a></li>
+                </ul>
+            </div>
+            <div class="location-group">
+                <h3>ASIA PACIFIC</h3>
+                <ul>
+                    <li><a href="#">Hong Kong</a></li>
+                    <li><a href="#">Melbourne</a></li>
+                    <li><a href="#">Singapore</a></li>
+                    <li><a href="#">Sydney</a></li>
+                    <li><a href="#">Tokyo</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Careers</a>
+            <a href="#">Nobu Hotels</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms of service</a>
+            <a href="#">Accessibility Notice</a>
+            <a href="#">Cookies Policy</a>
+        </div>
+        
+        <div class="footer-social">
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Site by PASTPRESENTFUTURE</p>
+            <p>&copy; NOBU RESTAURANTS</p>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </a>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Observe cards
+        document.querySelectorAll('.vision-card, .secret-item, .media-item, .coming-item, .location-group').forEach(card => {
+            card.classList.add('animate-on-scroll');
+            observer.observe(card);
+        });
+
+        // Back to top button
+        window.addEventListener('scroll', () => {
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.visibility = 'visible';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.visibility = 'hidden';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
